@@ -1,0 +1,17 @@
+{
+  "network": "testnet",
+  "deployed_at": "2026-11-30T15:29:41Z",
+  "contracts": {
+    "treasury": {
+      "id": "CD7Q44I7BD4OEF3VL5HI23CD4V54VBESI6Y5FZZ6DRU7QGJ4IPGVSRLU",
+      "wasm_sha256": "57abf26ac30264ab261f31ed0ccd42ca82f8c9236955a41f0615fb66c2126b44",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "config": {
+        "quorum_bps": 5000,
+        "approval_bps": 6000,
+        "voting_secs": 3600,
+        "delay_secs": 0
+      }
+    }
+  }
+}
