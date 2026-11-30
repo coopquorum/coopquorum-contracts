@@ -1,0 +1,20 @@
+[package]
+name = "treasury"
+description = "CoopQuorum co-operative treasury: dues, proposals, one-member-one-vote, SMS relay voting."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+coopquorum-types = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
