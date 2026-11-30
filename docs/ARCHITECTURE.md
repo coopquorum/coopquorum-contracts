@@ -70,4 +70,4 @@ A payment, from dues to the supplier:
 
 ## Deployment
 
-Testnet only until the mainnet milestone. Contract ids are recorded in `deployments/testnet.json` in the contracts repo.
+Testnet only until the mainnet milestone. Contract ids are recorded in `deployments/testnet.json` in the contracts repo, and [`TESTNET.md`](TESTNET.md) describes the demo treasury and its smoke run.
