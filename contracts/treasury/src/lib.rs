@@ -472,3 +472,5 @@ fn remove_open(env: &Env, member: &Address, id: u64) {
 
 #[cfg(test)]
 mod test;
+#[cfg(test)]
+mod test_events;
