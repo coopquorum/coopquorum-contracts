@@ -10,3 +10,9 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 - `coopquorum-types`: `Config`, `Proposal`, `ProposalKind`, statuses, the pass rule and constants.
 - `treasury`: dues, proposals (payment, add or remove member, change config), one-member-one-vote, SMS relay voting with phone-hash registration and nonces, execution with delay and expiry window, cancellation, and views.
 - `scripts/deploy-testnet.sh` writes `deployments/testnet.json`.
+- M1: event snapshot tests (`contracts/treasury/tests/events/*.json`) for every call, plus a check that each event in `SPEC.md` has a snapshot.
+- M1: demo treasury deployed to testnet and smoke-tested end to end; see `docs/TESTNET.md`.
+
+### Changed
+
+- `SPEC.md`: events without data are documented as carrying an empty map, which is what the SDK emits.
