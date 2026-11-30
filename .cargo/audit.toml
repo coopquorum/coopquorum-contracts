@@ -1,0 +1,17 @@
+# cargo audit configuration. Each ignored advisory needs a reason, the check
+# that proves it does not reach the contract wasm, and when to remove it.
+# Recorded in docs/DECISIONS.md (2026-11-30: Audit exceptions).
+
+[advisories]
+ignore = [
+  # crypto-bigint 0.5.5: timing variability. Pulled in only by
+  # soroban-env-host (k256/p256 via elliptic-curve 0.13), the off-chain test
+  # host; absent from `cargo tree -p treasury --target wasm32v1-none -e normal`.
+  # Remove when soroban-sdk moves to crypto-bigint >= 0.7.6.
+  "RUSTSEC-2026-0387",
+  # curve25519-dalek 4.1.3: AVX-512 scalar multiplication bug. Pulled in only
+  # by soroban-env-host (ed25519-dalek 2.2), the off-chain test host; absent
+  # from the wasm dependency tree. Remove when soroban-sdk moves to
+  # curve25519-dalek >= 5.1.0.
+  "RUSTSEC-2026-0620",
+]
