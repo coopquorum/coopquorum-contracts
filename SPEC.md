@@ -182,16 +182,18 @@ Each event is a `#[contractevent]`. The first topic is the event name as a `Symb
 | `dues_paid` | `member: Address` | `{ amount: i128 }` |
 | `proposed` | `id: u64`, `proposer: Address` | `{ kind: ProposalKind }` |
 | `voted` | `id: u64`, `member: Address` | `{ support: bool, via_sms: bool }` |
-| `executed` | `id: u64` | none |
+| `executed` | `id: u64` | `{}` (empty map) |
 | `paid` | `to: Address` | `{ id: u64, amount: i128 }` |
 | `member_added` | `member: Address` | `{ id: u64 }` |
 | `member_removed` | `member: Address` | `{ id: u64 }` |
-| `config_changed` | none | `{ id: u64, config: Config }` |
-| `cancelled` | `id: u64` | none |
-| `phone_registered` | `member: Address` | none |
-| `phone_unregistered` | `member: Address` | none |
+| `config_changed` | none besides the name | `{ id: u64, config: Config }` |
+| `cancelled` | `id: u64` | `{}` (empty map) |
+| `phone_registered` | `member: Address` | `{}` (empty map) |
+| `phone_unregistered` | `member: Address` | `{}` (empty map) |
 
 `executed` is emitted before the kind-specific event in the same call. The phone hash itself is never put in an event.
+
+The exact events of each call are pinned by the snapshot files in `contracts/treasury/tests/events/`, which CI compares on every run. A change to this table must come with regenerated snapshots, and the diff of those files shows what indexers and the SMS bot will see differently.
 
 ### Constants (`coopquorum-types`)
 
