@@ -2025,6 +2025,7 @@ name = "treasury"
 version = "0.1.0"
 dependencies = [
  "coopquorum-types",
+ "serde_json",
  "soroban-sdk",
 ]
 

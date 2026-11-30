@@ -1,0 +1,151 @@
+{
+  "scenario": "sms_voting",
+  "steps": [
+    {
+      "call": "__constructor",
+      "events": []
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "ChangeConfig",
+              {
+                "approval_bps": 6000,
+                "delay_secs": "u64:86400",
+                "quorum_bps": 5000,
+                "relay": "@relay",
+                "voting_secs": "u64:172800"
+              }
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:0",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "execute",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "executed",
+            "u64:0"
+          ]
+        },
+        {
+          "data": {
+            "config": {
+              "approval_bps": 6000,
+              "delay_secs": "u64:86400",
+              "quorum_bps": 5000,
+              "relay": "@relay",
+              "voting_secs": "u64:172800"
+            },
+            "id": "u64:0"
+          },
+          "topics": [
+            "config_changed"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "register_phone",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "phone_registered",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "Payment",
+              "@member0",
+              "i128:10000000"
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:1",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote_by_relay",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": true
+          },
+          "topics": [
+            "voted",
+            "u64:1",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "unregister_phone",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "phone_unregistered",
+            "@member1"
+          ]
+        }
+      ]
+    }
+  ]
+}

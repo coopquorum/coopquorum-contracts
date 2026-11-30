@@ -1,0 +1,234 @@
+{
+  "scenario": "governance_changes",
+  "steps": [
+    {
+      "call": "__constructor",
+      "events": []
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "AddMember",
+              "@newcomer"
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:0",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "execute",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "executed",
+            "u64:0"
+          ]
+        },
+        {
+          "data": {
+            "id": "u64:0"
+          },
+          "topics": [
+            "member_added",
+            "@newcomer"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "RemoveMember",
+              "@newcomer"
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:1",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:1",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:1",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "execute",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "executed",
+            "u64:1"
+          ]
+        },
+        {
+          "data": {
+            "id": "u64:1"
+          },
+          "topics": [
+            "member_removed",
+            "@newcomer"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "ChangeConfig",
+              {
+                "approval_bps": 6000,
+                "delay_secs": "u64:86400",
+                "quorum_bps": 5000,
+                "relay": "@relay",
+                "voting_secs": "u64:172800"
+              }
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:2",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:2",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:2",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "execute",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "executed",
+            "u64:2"
+          ]
+        },
+        {
+          "data": {
+            "config": {
+              "approval_bps": 6000,
+              "delay_secs": "u64:86400",
+              "quorum_bps": 5000,
+              "relay": "@relay",
+              "voting_secs": "u64:172800"
+            },
+            "id": "u64:2"
+          },
+          "topics": [
+            "config_changed"
+          ]
+        }
+      ]
+    }
+  ]
+}
