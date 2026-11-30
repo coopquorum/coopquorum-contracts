@@ -1,0 +1,6 @@
+{
+  "_comment": "Byte ceiling per contract wasm, checked by scripts/check-wasm-sizes.py after `stellar contract build`. Set on 2026-11-30 at the measured size plus about 20%, rounded up: treasury 21373 bytes. Raise a budget only in the commit that needs the room, and say why here.",
+  "budgets": {
+    "treasury": 25700
+  }
+}
