@@ -113,7 +113,7 @@ The Rust SDK only supports tuple variants in contract enums, so the project plan
 
 ### Rules
 
-**Config.** `quorum_bps` is in `1..=10_000`. `approval_bps` is in `5_001..=10_000`, a strict majority, so that two contradictory proposals cannot both pass on a tie. `voting_secs` is in `MIN_VOTING_SECS..=MAX_VOTING_SECS`, and `delay_secs` is at most `MAX_DELAY_SECS`. Founders number `1..=MAX_MEMBERS` with no duplicates. A constructor that breaks any of these rules fails with `InvalidConfig`, and so does a `ChangeConfig` proposal that breaks them.
+**Config.** `quorum_bps` is in `1..=10_000`. `approval_bps` is in `5_001..=10_000`, a strict majority, so that two contradictory proposals cannot both pass on a tie. `voting_secs` is in `MIN_VOTING_SECS..=MAX_VOTING_SECS`, and `delay_secs` is at most `MAX_DELAY_SECS`. Founders number `1..=MAX_FOUNDERS` with no duplicates. The founder cap is lower than `MAX_MEMBERS` because the constructor writes one ledger entry per founder, and a Soroban transaction may write at most 200 entries. Further members join through `AddMember` proposals. A constructor that breaks any of these rules fails with `InvalidConfig`, and so does a `ChangeConfig` proposal that breaks them.
 
 **Eligibility.** A member may vote on proposal `id` only if `member.since_proposal <= id`. A member added after the proposal was made gets `NotEligible`, so the eligible count recorded on the proposal stays an upper bound on the number of voters. Founders have `since_proposal = 0`.
 
@@ -198,6 +198,7 @@ Each event is a `#[contractevent]`. The first topic is the event name as a `Symb
 | Name | Value |
 | --- | --- |
 | `MAX_MEMBERS` | `500` |
+| `MAX_FOUNDERS` | `100` (founders at deploy) |
 | `MAX_OPEN_PROPOSALS` | `3` per member |
 | `MIN_VOTING_SECS` | `3_600` (1 hour) |
 | `MAX_VOTING_SECS` | `2_592_000` (30 days) |
