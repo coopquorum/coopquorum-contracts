@@ -2,6 +2,15 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-11-30: Audit exceptions
+
+- Status: accepted
+- Context: `cargo audit` reports RUSTSEC-2026-0387 (crypto-bigint 0.5.5) and RUSTSEC-2026-0620 (curve25519-dalek 4.1.3). Both are dependencies of `soroban-env-host` through soroban-sdk 30.0.0, the newest SDK. The patched versions are semver-breaking, so only an SDK release can move to them.
+- Options: drop the audit job; ignore every advisory; ignore exactly these two IDs with reasons.
+- Decision: Ignore exactly these two IDs in `.cargo/audit.toml`. Any other advisory still fails CI.
+- Reason: `cargo tree -p treasury --target wasm32v1-none -e normal` shows neither crate in the contract wasm. They run only in the off-chain test host, so the deployed contract is not affected.
+- Consequences: When soroban-sdk upgrades either crate, remove its ignore entry in the same pull request as the SDK bump. The weekly scheduled CI run surfaces any new advisory.
+
 ## 2026-11-30: Treasury rules not settled by the project plan
 
 - Status: accepted
