@@ -1,0 +1,157 @@
+{
+  "scenario": "payment_lifecycle",
+  "steps": [
+    {
+      "call": "__constructor",
+      "events": []
+    },
+    {
+      "call": "pay_dues",
+      "events": [
+        {
+          "data": {
+            "amount": "i128:1000000000"
+          },
+          "topics": [
+            "dues_paid",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "pay_dues",
+      "events": [
+        {
+          "data": {
+            "amount": "i128:500000000"
+          },
+          "topics": [
+            "dues_paid",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "Payment",
+              "@supplier",
+              "i128:1200000000"
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:0",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member0"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": true,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "vote",
+      "events": [
+        {
+          "data": {
+            "support": false,
+            "via_sms": false
+          },
+          "topics": [
+            "voted",
+            "u64:0",
+            "@member2"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "execute",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "executed",
+            "u64:0"
+          ]
+        },
+        {
+          "data": {
+            "amount": "i128:1200000000",
+            "id": "u64:0"
+          },
+          "topics": [
+            "paid",
+            "@supplier"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "propose",
+      "events": [
+        {
+          "data": {
+            "kind": [
+              "Payment",
+              "@supplier",
+              "i128:10000000"
+            ]
+          },
+          "topics": [
+            "proposed",
+            "u64:1",
+            "@member1"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "cancel",
+      "events": [
+        {
+          "data": {},
+          "topics": [
+            "cancelled",
+            "u64:1"
+          ]
+        }
+      ]
+    }
+  ]
+}
