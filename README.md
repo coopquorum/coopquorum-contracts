@@ -69,6 +69,7 @@ On Windows, if the msvc toolchain cannot find a linker, use the GNU host: `RUSTU
 | [`docs/PRD.md`](docs/PRD.md) | What the product must do and for whom |
 | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) | Every repo, milestones, starter issues |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How this repo fits into CoopQuorum |
+| [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | What can go wrong with the money and the votes, and what limits it. The one threat model for all CoopQuorum repos |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Dated decisions |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to pick an issue and open a pull request |
 | [`AGENTS.md`](AGENTS.md) | Rules for anyone, human or agent, changing this repo |
