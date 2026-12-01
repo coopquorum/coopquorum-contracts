@@ -63,3 +63,31 @@ Written at M4 (2026-12-01) against `SPEC.md` 0.1.0, `coopquorum-sms-bot/docs/API
 - Keep the relay key only in the bot's secret store, never in files or logs (the bot never logs it).
 - Fund the relay account with only enough for fees.
 - Watch for `voted` events with `via_sms: true` that the bot's own `relay_votes` table has no record of: those were not cast by the bot.
+
+## SIM swap, stolen phones and recycled numbers
+
+**The attack.** Someone else controls a member's registered number, in one of three ways:
+- They talk the carrier into moving the number to their SIM (a SIM swap).
+- They take or borrow the member's phone.
+- The member stops using the number, and the carrier gives it to a new customer. Carriers recycle inactive numbers, often after a few months.
+
+The bot identifies a member only by the sender's number. Anyone with the number can therefore text `YES 12` or `NO 12` as that member.
+
+**What it can do:**
+- Cast that one member's vote on any open proposal they have not voted on yet.
+- Read `BALANCE` and `LIST` (public information anyway).
+
+**What it cannot do:**
+- Vote for anyone else, vote twice, or change a vote the member already cast.
+- Move funds or propose. Every action other than voting needs the member's wallet key, which the number does not give.
+- Learn the phone number of any other member. The bot replies only to the sender, and on-chain hashes need the pepper to reverse.
+
+**What limits the damage:**
+- The bot accepts at most 10 messages an hour from one number, and stays silent after the 11th.
+- The vote confirmation names the proposal and the choice, but it goes to whoever holds the number, so it does not warn the real member. The member usually finds out when they vote and are told "you already voted", or by seeing an SMS vote they did not send in the web app.
+- **Recovery:**
+  - The member, from their wallet, calls `unregister_phone`, which stops further votes from that number.
+  - The member then registers a new number at an onboarding day. Re-registering replaces the old hash, so the old number stops working.
+  - A forged vote that was already cast stays counted.
+
+**What is missing.** The bot has no second factor: the number alone is the credential. Nothing expires an old registration, so a recycled number keeps a vote until someone unregisters it. See "Open problems".
