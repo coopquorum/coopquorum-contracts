@@ -2,25 +2,25 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Status
 
-M0 is merged. M1 is done on branch `m1-events-and-deploy`: event snapshots, plus a demo treasury on testnet that was smoke-tested end to end (dues, proposal, votes, execution, an SMS relay vote and a rejected replay). See `docs/TESTNET.md`.
+M0 to M3 are merged across the CoopQuorum repos. M4 (Wave-ready) is on branch `m4-threat-model`: `docs/THREAT_MODEL.md`, plus 26 issues across the three repos (contracts #3 to #11, web #6 to #13, sms-bot #5 to #13), each labelled `wave`, a complexity (trivial 100, medium 150, high 200) and, where it closes a threat-model gap, `security`.
 
 ## Done in the last session
 
-- Event snapshot tests: `contracts/treasury/src/test_events.rs` writes and checks `contracts/treasury/tests/events/*.json`. Another test requires a snapshot for every event in `SPEC.md`.
-- `SPEC.md`: events with no data are documented as an empty map, which is what the SDK emits.
-- Testnet treasury `CD7Q44I7BD4OEF3VL5HI23CD4V54VBESI6Y5FZZ6DRU7QGJ4IPGVSRLU`, recorded in `deployments/testnet.json` and `docs/TESTNET.md`.
+- `docs/THREAT_MODEL.md`: assets, actors, trust assumptions, relay compromise, SIM swap and recycled numbers, committee capture, a table of other threats, and ten open problems, each linked to its issue.
+- Labels `complexity: trivial|medium|high`, `security` and `wave` in all three repos.
+- Issues follow `docs/standards/05-waves-and-issues.md` and the Drips guide on meaningful issues: summary with the why, exact files, steps, testable acceptance criteria, how to test, and a "Before you start" section (assignment first, `Closes #N`).
 
 ## In progress
 
-- Nothing in this repo. The web app (M2) reads this treasury; the SMS bot (M3) will use the relay identity.
+- Nothing. The web and SMS bot repos link the threat model from their READMEs in their own M4 pull requests.
 
 ## Next step
 
-Merge the M1 pull request. Then the starter issues in `docs/PROJECT_PLAN.md` can be opened (M4).
+Merge the M4 pull request. Then the organization owner applies to Drips Wave (`docs/standards/05-waves-and-issues.md`, "Before applying"). Contract issues #3 (wallet vote replaces an SMS vote) and #5 (stricter rule changes) are the highest-value security work.
 
 ## Open questions
 
