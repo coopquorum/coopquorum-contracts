@@ -120,3 +120,23 @@ The committee has no special power in the contract, but it runs onboarding and o
 - **Members can leave with their own money.** Dues already paid are the treasury's, but a member's wallet balance is theirs.
 
 **What is missing.** A rule change needs the same majority as a payment, with the same short minimum voting period. See "Open problems".
+
+## Other threats
+
+| Threat | What prevents or limits it | Gap |
+| --- | --- | --- |
+| Forged webhook: someone posts fake SMS to the bot | Twilio requests are signed (HMAC-SHA1 over the URL and fields); Africa's Talking requests must carry the callback token. Both are checked before anything is parsed. | The Africa's Talking token sits in a URL, so it is only as secret as that URL; it must be HTTPS only. |
+| The same SMS delivered twice, or replayed | The provider's message id is stored once (unique per provider); a repeat is ignored. | |
+| A relay transaction replayed | `sms_nonce` must increase for each member (`ReplayedNonce`); the bot takes nonces under a row lock and never reuses one. Checked on testnet (`coopquorum-sms-bot/docs/TESTNET.md`). | |
+| Swapped description: the store serves different text for a proposal | The description is addressed by its sha256, which is on chain. The store refuses a write that does not hash to its address, and the web app re-hashes every description and refuses to show one that does not match. | |
+| Filling the description store | Titles are at most 120 characters and bodies 20,000. | `PUT /descriptions` has no authentication and no rate limit, so anyone can fill the database with valid descriptions. |
+| A compromised web host serves a malicious app | Every write is signed in the member's wallet, which shows the contract call before signing. | Few members read a contract call in a wallet. A malicious app could ask for a vote or payment the screen does not describe. Releases are not yet reproducible or pinned. |
+| A dishonest RPC server | It cannot forge signatures, so it cannot cast votes or move funds. | It can show the web app or the bot false state, for example a wrong balance or status. Both trust one configured RPC URL. |
+| Proposal spam | At most 3 open proposals per member (`MAX_OPEN_PROPOSALS`), and only members can propose. | |
+| Archived state | Every write extends an entry's TTL to 90 days, and reads by `vote`, `execute` and `members` extend it too. | An entry untouched for 90 days, such as a quiet member's `Dues`, is archived and must be restored before it can be used. Nothing monitors TTLs. |
+| The pepper leaks | It never leaves the bot and is never logged. | With the pepper and the public hashes, anyone can recover every member's phone number by trying all numbers. The pepper cannot be rotated without every member registering again. |
+| The bot's database leaks | It holds phone hashes, member addresses, nonces and descriptions; no numbers and no message text. | Phone hashes tied to members are the same information as on chain, so the leak adds little unless the pepper leaks too. |
+| The bot is down | Members can still vote in the web app. | Members who only have SMS cannot vote until it is back. |
+| Vote privacy | | Votes are public on chain, including each member's choice. In a small co-op that can expose members to pressure. Secret ballots are out of scope for this version. |
+| The asset issuer freezes or claws back | | Out of the treasury's control. Choose an asset whose issuer cannot do this, or accept the risk. |
+| A contract bug | Tests cover every function and error (`contracts/treasury/src/test*.rs`), with event snapshots. | No external audit yet. There is no upgrade path; recovery is a new treasury and a `Payment` proposal moving the funds, which itself needs the members' votes. |
