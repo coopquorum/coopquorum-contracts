@@ -12,6 +12,7 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 - `scripts/deploy-testnet.sh` writes `deployments/testnet.json`.
 - M1: event snapshot tests (`contracts/treasury/tests/events/*.json`) for every call, plus a check that each event in `SPEC.md` has a snapshot.
 - M1: demo treasury deployed to testnet and smoke-tested end to end; see `docs/TESTNET.md`.
+- M4: `docs/THREAT_MODEL.md`, the one threat model for all CoopQuorum repos: relay compromise, SIM swap, committee capture, other threats, and ten open problems each linked to an issue.
 
 ### Changed
 
