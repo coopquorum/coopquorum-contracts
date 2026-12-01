@@ -140,3 +140,18 @@ The committee has no special power in the contract, but it runs onboarding and o
 | Vote privacy | | Votes are public on chain, including each member's choice. In a small co-op that can expose members to pressure. Secret ballots are out of scope for this version. |
 | The asset issuer freezes or claws back | | Out of the treasury's control. Choose an asset whose issuer cannot do this, or accept the risk. |
 | A contract bug | Tests cover every function and error (`contracts/treasury/src/test*.rs`), with event snapshots. | No external audit yet. There is no upgrade path; recovery is a new treasury and a `Payment` proposal moving the funds, which itself needs the members' votes. |
+
+## Open problems
+
+Gaps this model found, in rough order of risk. Each becomes an issue before the first Wave; the issue links are added here as they are opened.
+
+1. **A wallet vote cannot override a forged SMS vote.** A member should be able to replace a vote cast for them by the relay with their own wallet vote while voting is open. (Contract and spec change.)
+2. **Nothing can stop a compromised relay quickly.** Removing it takes a full voting period, during which it keeps voting. Members need a faster way to suspend SMS voting that a single member cannot abuse. (Contract design.)
+3. **Rule changes are as easy as payments.** `ChangeConfig` should need a higher approval and a longer minimum voting period than a payment, so a coalition cannot quietly weaken the rules. (Contract and spec change.)
+4. **The phone number is the only SMS credential.** An optional per-member PIN would stop SIM swaps and recycled numbers from voting. (Bot and spec change.)
+5. **Registrations never expire.** A number recycled by the carrier keeps its vote until someone unregisters it. The bot should require members to reconfirm after a long silence. (Bot.)
+6. **Anyone can fill the description store.** `PUT /descriptions` needs a rate limit. (Bot.)
+7. **One shared onboarding token with no expiry.** Per-person tokens that expire would limit what a leaked token reveals. (Bot.)
+8. **Forged relay votes go unnoticed.** Something should compare on-chain `voted` events that have `via_sms: true` against the bot's own record and raise an alarm. (Bot.)
+9. **Members do not see SMS votes cast in their name.** The web app should show a connected member any SMS votes cast for them, with what to do if it was not them. (Web.)
+10. **Archived entries go unnoticed.** A check that reports entries close to archival would let the co-op extend them in time. (Tooling.)
