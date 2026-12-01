@@ -36,3 +36,30 @@ Written at M4 (2026-12-01) against `SPEC.md` 0.1.0, `coopquorum-sms-bot/docs/API
 3. **The relay is trusted only to vote as members ask.** It is trusted with votes, never with funds: no function lets it propose, cancel, execute, pay or change the rules.
 4. **The asset contract behaves.** The treasury holds a Stellar Asset Contract token. An issuer that can freeze or claw back (some stablecoins can) can take or lock the balance whatever the treasury does.
 5. **Stellar and its RPC are available and honest.** A dishonest RPC can lie to the web app or the bot about state. It cannot forge signatures or change what the network accepts.
+
+## Relay compromise
+
+**The attack.** Someone gets the relay key: they break into the bot's server, read its environment, or are the operator. They can then call `vote_by_relay` for any member with a registered phone. `phone_hash(member)` is public, so they know which members those are. `sms_nonce(member)` is public, so they know which nonce to use.
+
+**What it can do:**
+- Cast a vote, yes or no, for every phone-registered member who has not yet voted, on every proposal in its voting period.
+- Do it the moment a proposal opens, before the members themselves vote. A vote cannot be changed (`AlreadyVoted`), so a member whose vote was forged first cannot override it, not even from their wallet.
+- Vote NO, for every SMS member, on the `ChangeConfig` proposal that would remove it.
+
+**What it cannot do:**
+- Move funds, propose, cancel, execute or change the rules. No function accepts the relay for any of these.
+- Vote for members without a registered phone, vote twice for one member on one proposal, or vote on proposals made before a member joined.
+- Change votes members have already cast.
+
+**What limits the damage:**
+- Only phone-registered members can be impersonated. In a co-op where most members use wallets, forged votes cannot reach quorum or approval alone.
+- Every forged vote is public: a `voted` event with `via_sms: true`. The web app marks SMS votes on each proposal, so members can see votes they did not send.
+- `delay_secs` puts time between the end of voting and execution. A co-op that sets a delay gets time to notice before a payment leaves.
+- Members can unregister their own phones (`unregister_phone`), which stops further forged votes for them. Members can replace the relay with a `ChangeConfig` proposal.
+
+**What is missing.** Nothing stops a proposal that passed on forged votes once its delay has elapsed. Only its proposer can cancel it, and only while voting is open. Removing the relay takes at least one full voting period, during which it keeps voting. Members who vote only by SMS often have no wallet access to unregister themselves. See "Open problems" below.
+
+**Operating the relay safely:**
+- Keep the relay key only in the bot's secret store, never in files or logs (the bot never logs it).
+- Fund the relay account with only enough for fees.
+- Watch for `voted` events with `via_sms: true` that the bot's own `relay_votes` table has no record of: those were not cast by the bot.
