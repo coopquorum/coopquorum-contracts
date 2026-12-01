@@ -91,3 +91,32 @@ The bot identifies a member only by the sender's number. Anyone with the number 
   - A forged vote that was already cast stays counted.
 
 **What is missing.** The bot has no second factor: the number alone is the credential. Nothing expires an old registration, so a recycled number keeps a vote until someone unregisters it. See "Open problems".
+
+## Committee capture
+
+The committee has no special power in the contract, but it runs onboarding and often the relay too, and it is usually the most organised group in the co-op. "Capture" means the committee, or any coalition, using that position against the other members.
+
+**Through operations:**
+- **Holding members' keys.** Members without smartphones may have wallets that someone else set up and keeps. Whoever holds a member's key casts that member's votes and controls their dues. The contract cannot tell the difference. CoopQuorum assumes every member controls their own key; a co-op that keeps keys for members has given those votes to the keeper.
+- **Linking the wrong phone.** `register_phone` needs the member's own signature, so the committee cannot link a phone without the member's wallet. At an onboarding day, though, the member signs on whatever device is in front of them. The web onboarding screen has the committee read the last four digits back to the member before they sign, so the member can check that it is their number.
+- **Abusing the onboarding token.** Anyone with the token can turn any phone number into its phone hash, and `member_by_phone` then tells them whether that number belongs to a member, and to which address. That reveals members' identities. The bot limits phone-hash requests to 30 a minute per IP address and never logs numbers. The token is still one shared secret with no expiry.
+- **Running the relay.** A committee that also operates the bot has the relay key: see "Relay compromise".
+
+**Through votes.** A coalition that can meet quorum and approval decides, which is the point of voting. It can also use its majority to entrench itself:
+- **Pay itself** with `Payment` proposals.
+- **Change the membership.** It can remove dissenters with `RemoveMember`, or add allies with `AddMember`. New members cannot vote on proposals made before they joined (`NotEligible`), so adding members cannot change an open vote, but they vote on every later one.
+- **Weaken the rules** with `ChangeConfig`, down to the floors in `SPEC.md`:
+  - quorum 0.01%;
+  - approval just over 50%;
+  - voting for 1 hour;
+  - no delay.
+
+  Members far from a phone signal or a meeting cannot react within an hour.
+
+**What limits it:**
+- **It's all public.** Every proposal, vote, membership change and rule change is an event, and the web app shows them.
+- **Open proposals keep their rules.** Each proposal stores the quorum and approval in force when it was made, so a rule change cannot alter how proposals that are already open are decided.
+- **Delays help members.** `delay_secs`, when set, leaves time between a payment passing and leaving.
+- **Members can leave with their own money.** Dues already paid are the treasury's, but a member's wallet balance is theirs.
+
+**What is missing.** A rule change needs the same majority as a payment, with the same short minimum voting period. See "Open problems".
