@@ -6,3 +6,6 @@ test_snapshots/
 .env.*
 !.env.example
 .DS_Store
+
+# Contract builds outside target/ (keep test fixtures: add !path/to/fixture.wasm)
+*.wasm
