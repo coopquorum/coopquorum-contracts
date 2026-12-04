@@ -9,3 +9,7 @@ test_snapshots/
 
 # Contract builds outside target/ (keep test fixtures: add !path/to/fixture.wasm)
 *.wasm
+
+# Common build output and tool folders (readiness checklist)
+node_modules
+build/
