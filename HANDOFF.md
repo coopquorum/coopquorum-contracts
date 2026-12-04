@@ -2,11 +2,11 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-04
 
 ## Status
 
-M0 to M3 are merged across the CoopQuorum repos. M4 (Wave-ready) is on branch `m4-threat-model`: `docs/THREAT_MODEL.md`, plus 26 issues across the three repos (contracts #3 to #11, web #6 to #13, sms-bot #5 to #13), each labelled `wave`, a complexity (trivial 100, medium 150, high 200) and, where it closes a threat-model gap, `security`.
+M0 to M4 are merged across the CoopQuorum repos: the roadmap in `docs/PROJECT_PLAN.md` is complete on testnet. This repo has 15 open Wave issues (#3 to #11 and #13 to #18), each labelled `wave` and a complexity (trivial 100, medium 150, high 200); about 40% are 100-point issues for newcomers.
 
 ## Done in the last session
 
@@ -16,11 +16,11 @@ M0 to M3 are merged across the CoopQuorum repos. M4 (Wave-ready) is on branch `m
 
 ## In progress
 
-- Nothing. The web and SMS bot repos link the threat model from their READMEs in their own M4 pull requests.
+- Nothing uncommitted.
 
 ## Next step
 
-Merge the M4 pull request. Then the organization owner applies to Drips Wave (`docs/standards/05-waves-and-issues.md`, "Before applying"). Contract issues #3 (wallet vote replaces an SMS vote) and #5 (stricter rule changes) are the highest-value security work.
+The organization owner applies to Drips Wave (`docs/standards/05-waves-and-issues.md`, "Before applying"). Then deploy the web app to Vercel on testnet (needs `vercel login` with the CoopQuorum account) and host the SMS bot with Postgres (see sms-bot #19, the deploy guide). During a Wave: assign issues, review within 24 hours, merge on green CI.
 
 ## Open questions
 
