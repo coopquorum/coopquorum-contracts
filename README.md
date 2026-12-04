@@ -11,6 +11,18 @@ CoopQuorum is a shared treasury for farmer and worker co-operatives. Members pay
 
 Unaudited. Testnet only. Do not use with real funds.
 
+## Deployment (testnet)
+
+| Contract | Id | Explorer | Deploy transaction | Ledger | Deployer |
+| --- | --- | --- | --- | --- | --- |
+| `treasury` | `CD7Q44I7BD4OEF3VL5HI23CD4V54VBESI6Y5FZZ6DRU7QGJ4IPGVSRLU` | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CD7Q44I7BD4OEF3VL5HI23CD4V54VBESI6Y5FZZ6DRU7QGJ4IPGVSRLU) | [`27ae1b68…`](https://stellar.expert/explorer/testnet/tx/27ae1b685425afd518271c9fa9b1c62b891ab12633a0aed7da77557f0294fcc9) | 6005787 | `GDZ4VQTEV4M4OTTZPXSS2XAETXB6AYM3NHEG7AGPBAS3D63KPQOC4PE7` |
+
+Deployed 2026-11-30 with 3 founders, quorum 50%, approval 60%, 1-hour voting and no delay (demo settings), holding testnet XLM. The machine-readable record is [`deployments/testnet.json`](deployments/testnet.json); the smoke run is in [`docs/TESTNET.md`](docs/TESTNET.md). Read its live state with:
+
+```bash
+stellar contract invoke --id CD7Q44I7BD4OEF3VL5HI23CD4V54VBESI6Y5FZZ6DRU7QGJ4IPGVSRLU --network testnet --source <any-identity> --send=no -- members
+```
+
 ## Architecture
 
 ```mermaid
