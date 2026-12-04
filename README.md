@@ -8,6 +8,7 @@ CoopQuorum is a shared treasury for farmer and worker co-operatives. Members pay
 
 - **M0 (bootstrap):** done. Workspace, pinned toolchain, CI, the full [`SPEC.md`](SPEC.md), licence and code of conduct.
 - **M1 (contracts):** the `treasury` contract and its unit tests cover every proposal kind, the quorum and approval edges, delay, expiry, double votes and relay replay. Event snapshots in `contracts/treasury/tests/events/` pin every event the contract emits. A demo treasury runs on testnet; see [`docs/TESTNET.md`](docs/TESTNET.md).
+- **M4 (Wave-ready):** done. [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) for all CoopQuorum repos, and open Wave issues with complexity labels.
 
 Unaudited. Testnet only. Do not use with real funds.
 
